@@ -1,0 +1,28 @@
+# sentry-mcp: read-only Sentry. Tokens come only from the env vars named
+# here, never from this file. Use read-only tokens: Project Read, Issue &
+# Event Read, Organization Read. An internal integration of each organization
+# is better than a personal token.
+# A local MCP client (Claude Code) can run it on stdin/stdout:
+#   sentry-mcp --stdio -config <this file>   (listen and token_env are unused)
+listen: 127.0.0.1:8093
+token_env: SENTRY_MCP_TOKEN          # bearer the client sends; >= 32 chars
+# The env file says which instance and which (project, environment) pairs
+# each env reads (its sentry block). An env without one has no Sentry.
+envs_file: /etc/sentry-mcp/envs.yaml
+instances:
+  sentry-example:
+    url: https://sentry.example.com
+    org: example-org
+    token_env: SENTRY_EXAMPLE_TOKEN
+  sentry-example-prod:
+    url: https://sentry-prod.example.com
+    org: example-org
+    token_env: SENTRY_EXAMPLE_PROD_TOKEN
+limits:
+  max_issues: 10
+  max_frames: 12
+  max_spans: 10
+  max_value_chars: 600
+  max_result_bytes: 60000
+  timeout: 20s
+  max_window: 336h                   # 14 days
